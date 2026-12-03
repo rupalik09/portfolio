@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rupali Kadam – IT Engineer & Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF0E8;--surface:#F6F9F4;--ink:#14221B;--muted:#4A5B52;--line:#C5D3C6;
+  --forest:#1F5A3A;--grass:#8DBA6B;--water:#2F7A9B;--urban:#8A9199;--accent:#1F5A3A;--onaccent:#F6F9F4;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A14;--surface:#16251D;--ink:#E4EEE5;--muted:#9DB0A4;--line:#2A3D32;
+    --forest:#4FA878;--grass:#7FAE5E;--water:#5BA8C9;--urban:#6E757D;--accent:#6FC497;--onaccent:#0F1A14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A14;--surface:#16251D;--ink:#E4EEE5;--muted:#9DB0A4;--line:#2A3D32;
+  --forest:#4FA878;--grass:#7FAE5E;--water:#5BA8C9;--urban:#6E757D;--accent:#6FC497;--onaccent:#0F1A14;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;padding:1rem 0;flex-wrap:wrap}
+nav .links{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}
+nav .links a{color:var(--muted);text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+.brand{font:800 1.1rem "Bricolage Grotesque",sans-serif}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.3rem .8rem;cursor:pointer;font:inherit;font-size:.85rem}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:800;letter-spacing:-.03em}
+.hero .role{font:500 1.25rem "Bricolage Grotesque",sans-serif;color:var(--forest);margin:.9rem 0 1rem}
+.hero p{max-width:34rem;color:var(--muted);margin:0 0 1.5rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:500;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.btn.ghost{color:var(--accent)}
+
+.map{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+#grid{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;aspect-ratio:20/14}
+#grid i{display:block;border-radius:2px;transition:background-color .35s}
+.ctrl{display:flex;align-items:center;gap:.8rem;margin-top:.9rem;font-size:.9rem;color:var(--muted)}
+.ctrl input{flex:1;accent-color:var(--accent)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;background:var(--c)}
+.cap{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1.6rem;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem}
+.card h3{font-size:1.3rem;margin-bottom:.6rem}
+.card ul{margin:.6rem 0 1rem;padding-left:1.1rem;color:var(--muted)}
+.card li{margin-bottom:.3rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;margin:0;color:var(--ink)}
+.feature{border-left:6px solid var(--forest);margin-top:1.2rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 .6rem}
+dl.skills{display:grid;grid-template-columns:11rem 1fr;gap:.9rem 1.2rem;margin:0}
+dl.skills dt{font-weight:500}
+dl.skills dd{margin:0}
+.edu{display:grid;gap:.8rem}
+.edu div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;flex-wrap:wrap}
+.edu strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+.edu .score{font:700 1.3rem "Bricolage Grotesque",sans-serif;color:var(--forest)}
+.plain{margin:0;padding-left:1.1rem}
+.plain li{margin-bottom:.4rem}
+.contact p{max-width:34rem;color:var(--muted)}
+.contact .big{font:700 clamp(1.3rem,3.5vw,2rem) "Bricolage Grotesque",sans-serif;word-break:break-all;display:block;margin:.3rem 0}
+footer{padding:2rem 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .hero,.two{grid-template-columns:1fr}
+  dl.skills{grid-template-columns:1fr;gap:.2rem}
+  dl.skills dd{margin-bottom:.8rem}
+}
+@media (prefers-reduced-motion:reduce){#grid i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">Rupali Kadam</span>
+    <div class="links">
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Toggle dark mode">Dark mode</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Rupali Kadam</h1>
+      <div class="role">Information Technology Engineer · Full Stack Developer</div>
+      <p>I build secure, scalable applications and turn data into something people can read. Information Technology graduate with a 9.27 CGPA, an internship in web development, and research on how Mumbai’s Sanjay Gandhi National Park is changing.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="mailto:rupalikadam1109@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="map">
+      <div id="grid" role="img" aria-label="Illustrative land cover map where urban cells spread as the slider moves forward"></div>
+      <div class="ctrl"><label for="yr">Urban growth</label><input id="yr" type="range" min="0" max="100" value="18"><output id="yrOut">18%</output></div>
+      <div class="legend"><span style="--c:var(--forest)">Forest</span><span style="--c:var(--grass)">Grassland</span><span style="--c:var(--water)">Water</span><span style="--c:var(--urban)">Urban</span></div>
+      <p class="cap">Illustrative land cover grid, inspired by my land-cover research. Drag the slider.</p>
+    </div>
+  </header>
+</div>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="two">
+    <article class="card">
+      <h3>Land Cover Classification &amp; Prediction System</h3>
+      <ul>
+        <li>Machine Learning application that classifies and predicts land cover from satellite imagery.</li>
+        <li>Implemented KNN, Random Forest, GRU, ConvLSTM and CA-LSTM models.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>Tkinter</li><li>Scikit-learn</li><li>Keras</li><li>OpenCV</li></ul>
+    </article>
+    <article class="card">
+      <h3>Dynamic E-Commerce Website</h3>
+      <ul>
+        <li>Full-stack e-commerce platform built with Laravel.</li>
+        <li>Covers authentication, product management, shopping cart and order processing.</li>
+      </ul>
+      <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+    </article>
+    <article class="card">
+      <h3>CareerPilot</h3>
+      <ul>
+        <li>Full-stack Java application where students store resumes, certificates and academic data in one place.</li>
+        <li>Tracks career placements and job applications so students can see where each one stands.</li>
+      </ul>
+      <ul class="tags"><li>Java</li><li>MySQL</li><li>JSP</li><li>Servlets</li><li>HTML</li><li>CSS</li></ul>
+    </article>
+    <article class="card">
+      <h3>Crop Stress Detection</h3>
+      <ul>
+        <li>IoT-based system that monitors soil conditions and detects crop stress.</li>
+        <li>Combines a soil moisture sensor and a DHT11 with an Arduino for environmental monitoring.</li>
+      </ul>
+      <ul class="tags"><li>IoT</li><li>Arduino</li><li>Soil Moisture Sensor</li><li>DHT11</li></ul>
+    </article>
+    <article class="card" style="grid-column:1/-1">
+      <h3>Smart Classroom</h3>
+      <ul>
+        <li>IoT-based classroom automation system.</li>
+        <li>Uses a PIR sensor, LDR, DHT11 and ESP32 to monitor motion, light and the environment.</li>
+      </ul>
+      <ul class="tags"><li>IoT</li><li>ESP32</li><li>PIR Sensor</li><li>LDR</li><li>DHT11</li></ul>
+    </article>
+  </div>
+  <article class="card feature">
+    <p class="meta">Research publication · IEEE format · submitted for publication</p>
+    <h3>Shrinking Green Lung: Land-Cover Change and Urban Drivers in Mumbai’s Sanjay Gandhi National Park</h3>
+    <ul>
+      <li>Researched and analysed land-cover change and the urbanisation drivers affecting the park.</li>
+      <li>Written in IEEE paper format and approved by my faculty mentor.</li>
+    </ul>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <article class="card">
+    <h3>Web Development Intern, Nilede Technology</h3>
+    <ul>
+      <li>Contributed to web application development.</li>
+      <li>Worked on database design, API integration and front-end implementation.</li>
+      <li>Used Git version control and debugging practices day to day.</li>
+    </ul>
+  </article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd><ul class="tags"><li>Java</li><li>Python</li><li>C++</li><li>JavaScript</li><li>PHP</li><li>SQL</li></ul></dd>
+    <dt>Web</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>React.js</li><li>Node.js</li><li>Laravel</li></ul></dd>
+    <dt>Databases</dt><dd><ul class="tags"><li>MySQL</li><li>Oracle</li><li>SQLite</li></ul></dd>
+    <dt>Data &amp; reporting</dt><dd><ul class="tags"><li>Power BI</li><li>MS Excel</li></ul></dd>
+    <dt>Tools</dt><dd><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Android Studio</li><li>PyCharm</li></ul></dd>
+    <dt>Concepts</dt><dd><ul class="tags"><li>OOP</li><li>Data Structures</li><li>DBMS</li><li>Agile</li><li>Problem Solving</li></ul></dd>
+  </dl>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div><span><strong>B.E. Information Technology</strong><br>Don Bosco Institute of Technology</span><span class="score">CGPA 9.27</span></div>
+    <div><span><strong>Diploma in Information Technology</strong><br>V.P.M Polytechnic</span><span class="score">90.13%</span></div>
+    <div><span><strong>SSC</strong><br>V.P.S. Vidyalaya, Balkum</span><span class="score">93%</span></div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <h2>Certifications, leadership and achievements</h2>
+  <div class="two">
+    <div class="card"><h3>Certifications</h3>
+      <ul class="plain">
+        <li>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</li>
+        <li>Full Stack Java Developer Certification, RK Academy (ongoing)</li>
+        <li>Godrej Infotech Training Certification (ongoing)</li>
+        <li>Python Workshop Certificate</li>
+        <li>3D Printing Certification</li>
+      </ul></div>
+    <div class="card"><h3>Leadership and achievements</h3>
+      <ul class="plain">
+        <li>Coordinator, Polyspark Event</li>
+        <li>Volunteer, Pre-Colosseum Event</li>
+        <li>Participant, Smart India Hackathon (SIH)</li>
+        <li>Participant, Quantum Hacks Hackathon 2026</li>
+      </ul>
+      <p class="meta">Interests: Technical Program Management, Full Stack Java, Software Development, Project Coordination, Data Visualization with Power BI.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>I’m looking for opportunities in software development and technical program management. Send me a message.</p>
+  <a class="big" href="mailto:rupalikadam1109@gmail.com">rupalikadam1109@gmail.com</a>
+  <p><a href="tel:+919834816899">9834816899</a> · <a href="https://linkedin.com/in/rupali-kadam-825a57284" rel="noopener">LinkedIn profile</a></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Rupali Kadam</div></footer>
+
+<script>
+(function(){
+  var COLS=20,ROWS=14,N=COLS*ROWS,grid=document.getElementById("grid"),cells=[];
+  // deterministic pseudo-random so the map looks the same every load
+  var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  var base=[],order=[];
+  for(var i=0;i<N;i++){
+    var x=i%COLS,y=Math.floor(i/COLS),r=rnd();
+    var water=(x>13&&x<18&&y>8&&y<12&&r>.15)||(x===12&&y>7&&y<10&&r>.5);
+    base.push(water?"water":(r>.6?"grass":"forest"));
+    // urban spreads in from the bottom-left corner
+    var d=Math.hypot(x-0,y-ROWS)+rnd()*5;
+    order.push({i:i,d:d});
+  }
+  order.sort(function(a,b){return a.d-b.d});
+  var rank=[];order.forEach(function(o,k){rank[o.i]=k});
+  for(var j=0;j<N;j++){var c=document.createElement("i");grid.appendChild(c);cells.push(c)}
+  var colors={forest:"var(--forest)",grass:"var(--grass)",water:"var(--water)",urban:"var(--urban)"};
+  var range=document.getElementById("yr"),out=document.getElementById("yrOut");
+  function draw(){
+    var p=+range.value;out.textContent=p+"%";
+    var limit=Math.round(N*p/100*.8);
+    for(var k=0;k<N;k++){
+      var t=(rank[k]<limit&&base[k]!=="water")?"urban":base[k];
+      cells[k].style.backgroundColor=colors[t];
+    }
+  }
+  range.addEventListener("input",draw);draw();
+
+  var btn=document.getElementById("theme"),root=document.documentElement;
+  function isDark(){
+    var t=root.getAttribute("data-theme");
+    return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(){btn.textContent=isDark()?"Light mode":"Dark mode"}
+  btn.addEventListener("click",function(){root.setAttribute("data-theme",isDark()?"light":"dark");label()});
+  label();
+})();
+</script>
+</body>
+</html>
